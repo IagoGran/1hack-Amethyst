@@ -289,7 +289,7 @@ class NavigationSidebar(QWidget):
         self._pin_button.setObjectName("sidebarMode")
         self._pin_button.setCheckable(True)
         self._pin_button.setChecked(True)
-        self._pin_button.setText("Hide menu")
+        self._pin_button.setText("☰")
         self._pin_button.setAccessibleName("Hide and unpin sidebar")
         self._pin_button.setToolTip("Hide and unpin sidebar")
         self._pin_button.clicked.connect(self._toggle_pinned)
@@ -774,7 +774,7 @@ class NavigationSidebar(QWidget):
         self._update_mode_button()
 
     def _update_mode_button(self) -> None:
-        """Use ordinary words to explain the sidebar's next manual action.
+        """Keep the menu icon visible and describe its next action accessibly.
 
         Parameters
         ----------
@@ -785,12 +785,12 @@ class NavigationSidebar(QWidget):
         None
         """
         if self._is_collapsed:
-            text, label = "Open", "Open and pin sidebar"
+            label = "Open and pin sidebar"
         elif self._is_pinned:
-            text, label = "Hide menu", "Hide and unpin sidebar"
+            label = "Hide and unpin sidebar"
         else:
-            text, label = "Keep open", "Keep sidebar open"
-        self._pin_button.setText(text)
+            label = "Keep sidebar open"
+        self._pin_button.setText("☰")
         self._pin_button.setAccessibleName(label)
         self._pin_button.setToolTip(label)
 
