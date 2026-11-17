@@ -30,7 +30,7 @@ QPushButton {
 QPushButton:hover { background: #302d38; border-color: #5b4a72; }
 QPushButton:pressed { background: #3a3345; }
 QPushButton:disabled { background: #1b1c21; color: #6e6c75; border-color: #292a30; }
-QWidget#sidebar { background: #211b2b; border-right: 1px solid #392d49; }
+QWidget#sidebar { background: #191720; border-right: 1px solid #302938; }
 QWidget#recentSection {
   background: #2a2235;
   border: 1px solid #49395e;

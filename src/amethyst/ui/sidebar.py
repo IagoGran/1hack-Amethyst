@@ -165,6 +165,7 @@ class NavigationSidebar(QWidget):
         """
         super().__init__(parent)
         self.setObjectName("sidebar")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(232)
         self._is_pinned = True
         self._is_collapsed = False
