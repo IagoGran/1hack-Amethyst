@@ -165,6 +165,7 @@ class NavigationSidebar(QWidget):
         """
         super().__init__(parent)
         self.setObjectName("sidebar")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(232)
         self._is_pinned = True
         self._is_collapsed = False
@@ -199,9 +200,6 @@ class NavigationSidebar(QWidget):
         self._add_new_conversation(layout)
         self._add_navigation(layout)
         self._add_conversation_sections(layout)
-        self._profile = QLabel("Iago   ·   Local workspace")
-        self._profile.setObjectName("sidebarProfile")
-        layout.addWidget(self._profile)
 
     def _build_resize_animation(self) -> None:
         """Prepare a synchronized easing animation for both sidebar width limits.
@@ -288,7 +286,7 @@ class NavigationSidebar(QWidget):
         self._pin_button.setObjectName("sidebarMode")
         self._pin_button.setCheckable(True)
         self._pin_button.setChecked(True)
-        self._pin_button.setText("Hide menu")
+        self._pin_button.setText("☰")
         self._pin_button.setAccessibleName("Hide and unpin sidebar")
         self._pin_button.setToolTip("Hide and unpin sidebar")
         self._pin_button.clicked.connect(self._toggle_pinned)
@@ -763,7 +761,6 @@ class NavigationSidebar(QWidget):
         self._all_chats_scroll.setVisible(
             not collapsed and self._all_chats_toggle.isChecked()
         )
-        self._profile.setVisible(not collapsed)
         self._new_conversation_button.setVisible(not collapsed)
         for button in self._buttons.values():
             button.set_collapsed(collapsed)
@@ -773,7 +770,7 @@ class NavigationSidebar(QWidget):
         self._update_mode_button()
 
     def _update_mode_button(self) -> None:
-        """Use ordinary words to explain the sidebar's next manual action.
+        """Keep the menu icon visible and describe its next action accessibly.
 
         Parameters
         ----------
@@ -784,12 +781,12 @@ class NavigationSidebar(QWidget):
         None
         """
         if self._is_collapsed:
-            text, label = "Open", "Open and pin sidebar"
+            label = "Open and pin sidebar"
         elif self._is_pinned:
-            text, label = "Hide menu", "Hide and unpin sidebar"
+            label = "Hide and unpin sidebar"
         else:
-            text, label = "Keep open", "Keep sidebar open"
-        self._pin_button.setText(text)
+            label = "Keep sidebar open"
+        self._pin_button.setText("☰")
         self._pin_button.setAccessibleName(label)
         self._pin_button.setToolTip(label)
 
