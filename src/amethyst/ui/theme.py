@@ -80,7 +80,6 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
   background: transparent;
 }
-QLabel#sidebarProfile { color: #9894a1; font-size: 9pt; }
 QPushButton#newConversation {
   background: #292430;
   color: #eadffc;

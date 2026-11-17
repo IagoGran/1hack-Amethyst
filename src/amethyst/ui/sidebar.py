@@ -200,9 +200,6 @@ class NavigationSidebar(QWidget):
         self._add_new_conversation(layout)
         self._add_navigation(layout)
         self._add_conversation_sections(layout)
-        self._profile = QLabel("Iago   ·   Local workspace")
-        self._profile.setObjectName("sidebarProfile")
-        layout.addWidget(self._profile)
 
     def _build_resize_animation(self) -> None:
         """Prepare a synchronized easing animation for both sidebar width limits.
@@ -764,7 +761,6 @@ class NavigationSidebar(QWidget):
         self._all_chats_scroll.setVisible(
             not collapsed and self._all_chats_toggle.isChecked()
         )
-        self._profile.setVisible(not collapsed)
         self._new_conversation_button.setVisible(not collapsed)
         for button in self._buttons.values():
             button.set_collapsed(collapsed)
