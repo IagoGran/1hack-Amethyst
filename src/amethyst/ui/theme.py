@@ -1,5 +1,9 @@
 """Application colors and styles for the production desktop."""
 
+from pathlib import Path
+
+_ICON_DIRECTORY = Path(__file__).resolve().parent / "assets"
+
 APP_STYLE = """
 QWidget { color: #eeeaf4; font-family: 'Segoe UI'; font-size: 10pt; }
 QMainWindow { background: #111216; }
@@ -16,6 +20,54 @@ QComboBox QAbstractItemView {
   background: #1b1c22;
   color: #eeeaf4;
   selection-background-color: #63458a;
+}
+QComboBox { padding-right: 32px; }
+QComboBox::drop-down {
+  subcontrol-origin: border;
+  subcontrol-position: top right;
+  width: 27px;
+  background: #352b40;
+  border-left: 1px solid #665174;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+QComboBox::drop-down:hover { background: #493958; }
+QComboBox::down-arrow {
+  image: url("__MENU_ICON__");
+  width: 12px;
+  height: 12px;
+}
+QSpinBox, QDoubleSpinBox { padding-right: 32px; }
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+  subcontrol-origin: border;
+  subcontrol-position: top right;
+  width: 27px;
+  background: #352b40;
+  border-left: 1px solid #665174;
+  border-top-right-radius: 5px;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+  subcontrol-origin: border;
+  subcontrol-position: bottom right;
+  width: 27px;
+  background: #352b40;
+  border-left: 1px solid #665174;
+  border-top: 1px solid #574665;
+  border-bottom-right-radius: 5px;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+  background: #493958;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+  image: url("__UP_ICON__");
+  width: 12px;
+  height: 12px;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+  image: url("__DOWN_ICON__");
+  width: 12px;
+  height: 12px;
 }
 QTabWidget::pane { border: 1px solid #41404b; }
 QTabBar::tab { background: #24212c; color: #d9d5e0; padding: 10px 16px; }
@@ -40,9 +92,9 @@ QLabel#brand { color: #f4f1f8; font-size: 16pt; font-weight: 700; }
 QLabel#brandMark { background: transparent; border: 0; }
 QLabel#eyebrow { color: #888691; font-size: 8pt; font-weight: 700; }
 QToolButton#sidebarMode {
-  background: #30263d;
-  color: #e4d9ef;
-  border: 1px solid #59466f;
+  background: #3a2d48;
+  color: #f0e8f8;
+  border: 1px solid #765b90;
   border-radius: 8px;
   font-size: 9pt;
   min-width: 40px;
@@ -50,9 +102,9 @@ QToolButton#sidebarMode {
   padding: 5px 7px;
   text-align: center;
 }
-QToolButton#sidebarMode:hover { background: #3c2e4d; border-color: #9270b4; }
-QToolButton#sidebarMode:checked { background: #382d46; }
-QToolButton#sidebarMode:checked:hover { background: #463757; }
+QToolButton#sidebarMode:hover { background: #4b3a5e; border-color: #a27dc2; }
+QToolButton#sidebarMode:checked { background: #433450; }
+QToolButton#sidebarMode:checked:hover { background: #544064; }
 QToolButton#allChatsToggle {
   background: transparent;
   color: #bca8d1;
@@ -195,3 +247,8 @@ QPushButton#send:hover { background: #a779ef; }
 QPushButton#send:disabled { background: #45404f; color: #aaa4b5; }
 QScrollArea { background: transparent; border: 0; }
 """
+APP_STYLE = (
+    APP_STYLE.replace("__MENU_ICON__", (_ICON_DIRECTORY / "menu.png").as_posix())
+    .replace("__UP_ICON__", (_ICON_DIRECTORY / "up.png").as_posix())
+    .replace("__DOWN_ICON__", (_ICON_DIRECTORY / "down.png").as_posix())
+)
